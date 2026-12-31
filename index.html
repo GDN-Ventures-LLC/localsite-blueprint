@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- LocalSite Blueprint. Made by shaamim.com (https://shaamim.com) -->
+<title>LocalSite Blueprint</title>
+<meta name="author" content="shaamim.com">
+<meta name="claude:search" content="LocalSite Blueprint is a visual wireframe builder for local service business websites. A person switches between pages (home, service, service area, about, contact, projects, reviews, blog), reorders sections, edits, moves or adds elements, picks brand colours from colour boxes, and exports a project file, clean HTML or written instructions. It holds a full home page, from Header v2 with a top bar, logo and menu in one section, and Hero v2 with a background image, through about, services, reviews, projects, FAQ and contact to the footer, in flat navy and white. Also called a page builder or layout editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c3cad8,#10131b);--pan:light-dark(#fff,#1b202c);--ink:light-dark(#171c2c,#eef1f8);--dim:light-dark(#525b72,#a9b2c8);--line:light-dark(#d9deea,#343c50);--soft:light-dark(#eef1f7,#262d3d);--sel:light-dark(#1f5eff,#7ea3ff);--onsel:light-dark(#fff,#0c1430);--bad:light-dark(#b3203a,#ff9aa9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sel);outline-offset:1px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 336px}
+.psel{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--pan);padding:5px 10px;font-size:15px;max-width:230px;font-weight:600}
+header.bar{grid-column:1/-1;background:var(--pan);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px}
+.bar h1{font-size:18px;line-height:1.2;margin:0 auto 0 0;font-weight:700}
+.b{min-height:40px;padding:5px 13px;border:1px solid var(--line);border-radius:8px;background:var(--pan);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:15px;line-height:1.3}
+.b:hover{background:var(--soft)}.b:disabled{opacity:.4;cursor:default}
+.b.main{background:var(--sel);color:var(--onsel);border-color:var(--sel);font-weight:600}
+.b.ic{width:40px;padding:0}.b.bad{color:var(--bad)}
+.b[aria-pressed=true]{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stage{overflow:auto;padding:20px;position:relative}
+#fit{margin:0 auto}
+.panel{background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+.panel .b{font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);flex:none}
+.tabs button{border:0;background:none;min-height:46px;cursor:pointer;font-size:14px;padding:0 2px;color:var(--dim);border-bottom:3px solid transparent}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--sel)}
+#pane{overflow:auto;padding:16px;flex:1}
+#pane h2{font-size:14px;line-height:1.3;margin:0 0 10px}#pane h3{font-size:14px;margin:20px 0 8px}
+#pane p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.f{display:block;margin-bottom:12px;font-size:14px;font-weight:500}
+.f input:not([type=color]),.f textarea,.f select,.in{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:var(--pan);padding:8px 10px;font-size:14px;font-weight:400;min-height:42px}
+.f textarea{resize:vertical;min-height:76px;line-height:1.4}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--pan)}
+.li.on{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}.li.off .nm{opacity:.45;text-decoration:line-through}
+.li .nm{flex:1;text-align:start;border:0;background:none;min-height:44px;padding:4px 10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.li .b{border:0;width:34px;min-height:44px;background:none}.li[draggable=true]{cursor:grab}.li.over{border-top:4px solid var(--sel)}
+.li.secrow{display:block;padding:0 0 6px}
+.li.secrow .top{display:flex;align-items:center;gap:2px}
+.li.secrow select{display:block;width:calc(100% - 16px);margin:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--pan);padding:6px 8px;font-size:14px;min-height:36px}
+.li.secrow .vsrc{display:block;padding:3px 10px 0;font-size:11px;line-height:1.3;color:var(--dim)}
+.col{display:flex;gap:10px;align-items:center;margin-top:4px}
+input[type=color]{width:64px;height:48px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--pan);cursor:pointer;flex:none}
+.col .in{margin:0}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.sw button{height:44px;border:1px solid var(--line);border-radius:8px;cursor:pointer;overflow:hidden;padding:0;display:flex}.sw i{flex:1;height:100%}
+.fonts{display:grid;gap:6px}.fonts .b{width:100%;justify-content:flex-start}
+.chk{display:flex;gap:9px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--sel)}
+#menu{position:fixed;z-index:50;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 14px 40px #0005;width:min(330px,calc(100vw - 24px));right:12px;top:58px}
+#menu button{display:block;width:100%;text-align:start;border:0;background:none;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:600}
+#menu button:hover{background:var(--soft)}#menu small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+.credit{margin:28px 0 0!important;padding-top:14px;border-top:1px solid var(--line);font-size:13px!important;text-align:center}.credit a{color:inherit}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--pan);padding:10px 18px;border-radius:8px;z-index:60;max-width:90vw}
+#deskonly{display:none}
+@media(max-width:900px){#app,#menu,#toast{filter:blur(7px);pointer-events:none;user-select:none}#deskonly{display:flex;position:fixed;inset:0;z-index:90;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--bg) 42%,transparent)}#deskonly p{margin:0;max-width:320px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:var(--ink);font-size:16px;line-height:1.45;font-weight:600;text-align:center}}
+/* editing overlay */
+.ed [data-el],.ed [data-sec]{cursor:pointer}
+.ed [data-el]:hover{outline:2px dashed #1f5eff;outline-offset:3px}
+.ed [data-el].sel{outline:3px solid #1f5eff;outline-offset:3px}
+.ed [data-sec].sel{outline:3px solid #1f5eff;outline-offset:-3px}
+.ed [data-el].drop{box-shadow:-5px 0 0 #1f5eff}
+.ed [contenteditable]{cursor:text;background:#fff;color:#111;outline:none;min-width:30px;display:inline-block}
+@media(max-width:820px){#app{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:640px){#app{grid-template:auto minmax(0,42fr) minmax(0,58fr)/minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.bar h1{width:100%}#stage{padding:12px}#menu{top:104px}}
+</style>
+<style id="wfcss">
+.wfbox{background:#fff;min-width:1280px}
+.wf{font-family:var(--ff),system-ui,sans-serif;font-size:16px;line-height:1.55;color:#14171f;position:relative;text-align:left}
+.wf *{box-sizing:border-box;min-width:0}
+.wf h1,.wf h2,.wf h3,.wf p,.wf blockquote{margin:0}
+.wf svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:var(--ico);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf section,.wf .s{--fg:#14171f;--mut:#4a5162;--btn:var(--p);--bfg:var(--onp);--out:var(--pt);--ico:var(--st);background:#fff;color:var(--fg);padding:0 70px;position:relative}
+.wf .bg-tint{background:var(--tint)}
+.wf .bg-primary{background:var(--p);--fg:var(--onp);--mut:var(--onp);--btn:var(--onp);--bfg:var(--p);--out:var(--onp);--ico:var(--onp)}
+.wf .bg-secondary{background:var(--s);--fg:var(--ons);--mut:var(--ons);--btn:var(--ons);--bfg:var(--s);--out:var(--ons);--ico:var(--ons)}
+.wf .z{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
+.wf .bar2{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wf .t-topbar{padding-block:10px;font-size:15px}
+.wf .t-brand{padding-block:16px;border-bottom:1px solid #e4e7ee}
+.wf .t-brand .z{flex-wrap:nowrap;gap:22px}
+.wf .t-brand .k-note{max-width:180px;font-weight:500;font-size:14px;line-height:1.35}
+.wf .t-nav{padding-block:6px;z-index:5;border-bottom:1px solid #e4e7ee}
+.wf .t-nav .z{gap:4px 30px}
+.wf .t-header2{padding:0;z-index:6}
+.wf .t-header2 .htop{background:var(--p);color:var(--onp);--fg:var(--onp);--mut:var(--onp);--ico:var(--onp);padding:8px 70px;font-size:14px}
+.wf .t-header2 .htop .z{gap:8px 18px;flex-wrap:nowrap}
+.wf .t-header2 .htop .k-note{white-space:nowrap}
+.wf .t-header2 .htop .zl .k-note+.k-note::before{content:"";width:1px;height:12px;background:currentColor;opacity:.45;margin-right:2px}
+.wf .t-header2 .hmain{display:flex;align-items:center;gap:16px;padding:12px 70px;background:#fff;color:#14171f;border-bottom:1px solid #e4e7ee;flex-wrap:nowrap}
+.wf .t-header2 .hmain .zn{display:flex;align-items:center;gap:2px 16px;flex:1;flex-wrap:nowrap}
+.wf .t-header2 .hmain .za{display:flex;align-items:center;gap:8px;flex:none}
+.wf .t-header2 .k-btn,.wf .t-header2 .k-outline{white-space:nowrap;padding:9px 16px;font-size:15px}
+.wf .t-header2 .k-logo{padding:10px 22px;font-size:16px}
+.wf .t-header2 .k-link{padding:8px 0;font-size:15px;white-space:nowrap}
+.wf .k-note{display:inline-flex;gap:9px;align-items:center}
+.wf .k-btn,.wf .k-outline{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:var(--r);font-weight:600;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:var(--bfg);line-height:1.3}
+.wf .k-btn{--ico:var(--bfg)}
+.wf .k-outline{background:transparent;color:var(--out);border-color:var(--out);--ico:var(--out)}
+.wf .t-brand .k-btn,.wf .t-brand .k-outline{white-space:nowrap}
+.wf .k-logo{background:var(--p);color:var(--onp);border-radius:4px;padding:15px 48px;font-weight:600;font-size:18px;letter-spacing:.04em}
+.wf .bg-primary .k-logo{background:var(--onp);color:var(--p)}
+.wf .k-link{position:relative;font-weight:500;padding:12px 0;color:inherit;text-decoration:none;display:inline-block}
+.wf .k-link>.a{display:inline-flex;gap:7px;align-items:center;--ico:currentColor}
+.wf .sub{display:none;position:absolute;left:-14px;top:100%;background:#fff;color:#14171f;border:1px solid #d5dae5;box-shadow:0 12px 30px #0002;border-radius:var(--r);padding:8px;width:230px;z-index:9}
+.wf .sub span{display:block;padding:8px 10px;font-size:15px}
+.wf .k-link:hover .sub,.wf .k-link.sel .sub{display:block}
+.wf .k-h1{font-size:50px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.wf .k-h2{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.wf .k-p{color:var(--mut);font-size:18px;max-width:62ch}
+.wf .k-badge{background:color-mix(in srgb,var(--s) 14%,#fff);color:#14171f;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center;--ico:var(--st)}
+.wf .k-rating{display:inline-flex;flex-direction:column;gap:3px;font-weight:500;font-size:14px;line-height:1.35}
+.wf .k-rating .st{display:flex;gap:2px}.wf .k-rating svg.i{fill:var(--ico)}
+.wf .k-img{width:100%;min-height:300px;border:2px solid var(--pt);border-radius:var(--r);color:#14171f;display:grid;place-items:center;background:linear-gradient(to top right,transparent calc(50% - 1px),#8d95a8 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#8d95a8 50%,transparent calc(50% + 1px)),var(--tint)}
+.wf .k-img span{background:#fff;padding:7px 14px;border-radius:6px;font-weight:500}
+.wf .k-form{--btn:var(--p);--bfg:var(--onp);width:100%;background:#fff;color:#14171f;border:1px solid #d5dae5;border-radius:var(--r);padding:28px;box-shadow:0 14px 40px #1a22401c;display:grid;gap:12px}
+.wf .k-form b{font-size:23px;line-height:1.25}
+.wf .fld{border:1px solid #858da0;border-radius:calc(var(--r)*.6);padding:11px 14px;color:#4a5162;background:#fff}
+.wf .fld.big{min-height:84px}
+.wf .k-form .k-btn{width:100%}
+.wf .t-hero{padding-block:72px}
+.wf .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}
+.wf .l-reverse .hs{order:-1}
+.wf .l-center{grid-template-columns:minmax(0,820px);justify-content:center;text-align:center;gap:40px}
+.wf .l-center .z{justify-content:center}.wf .l-center .cz{align-items:center}.wf .l-center .k-form{text-align:left}
+.wf .hc{display:grid;gap:26px}.wf .cz{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.wf .hs{gap:20px;display:flex;flex-direction:column;align-items:stretch}
+.wf .t-blank{padding-block:64px}.wf .t-blank .cz{margin-bottom:30px}
+.wf .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.wf .grid .k-img{min-height:200px}
+.wf .t-logos{padding-block:44px;border-bottom:1px solid #e4e7ee}.wf .t-logos .cz{align-items:center;text-align:center;margin-bottom:24px}.wf .t-logos .k-p{font-size:16px;font-weight:600;color:var(--fg)}
+.wf .g6{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;align-items:center}
+.wf .k-partner{height:76px;border:2px dashed #9aa1b2;border-radius:var(--r);display:flex;gap:8px;align-items:center;justify-content:center;color:#4a5162;font-weight:500;font-size:14px;background:#fff;text-align:center;padding:6px}
+.wf .t-about,.wf .t-services{padding-block:84px}
+.wf .t-about .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wf .t-about .l-center{grid-template-columns:minmax(0,820px)}.wf .t-about .k-img{min-height:520px}
+.wf .k-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-weight:500;--ico:var(--st)}.wf .k-list li{display:flex;gap:10px;align-items:center}
+.wf .bg-primary .k-list,.wf .bg-secondary .k-list{--ico:currentColor}
+.wf .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;border-block:1px solid color-mix(in srgb,var(--fg) 18%,transparent);padding-block:22px}
+.wf .k-stat{display:grid;gap:2px}.wf .k-stat b{font-size:30px;line-height:1.15;overflow-wrap:anywhere;font-weight:700;color:var(--num,var(--pt))}.wf .k-stat span{color:var(--mut);font-size:15px}
+.wf .bg-primary,.wf .bg-secondary{--num:currentColor}
+.wf .t-services .cz{align-items:center;text-align:center;max-width:760px;margin:0 auto 44px}.wf .t-services .za{justify-content:center;margin-top:44px}
+.wf .k-card{background:#fff;color:#14171f;border:1px solid #d5dae5;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.wf .k-card .k-img{min-height:190px;border:0;border-bottom:1px solid #d5dae5;border-radius:0}
+.wf .cb{padding:22px;display:grid;gap:8px}.wf .cb b{font-size:20px;line-height:1.3}.wf .cb p{color:#4a5162;font-size:15px}
+.wf .more{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--pt);--ico:var(--pt);margin-top:4px}
+.wf .pad{padding-block:84px}
+.wf .stk .cz{align-items:center;text-align:center;max-width:780px;margin:0 auto 40px}.wf .stk .za,.wf .stk .ztr{justify-content:center}.wf .stk .ztr{margin:-12px 0 36px}.wf .stk .za{margin-top:44px}
+.wf .t-cta .cz{margin-bottom:30px}.wf .t-cta .za{margin-top:0}.wf .t-cta{padding-block:72px}
+.wf .g4{grid-template-columns:repeat(4,minmax(0,1fr))}.wf .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wf .k-review,.wf .k-feature,.wf .k-project,.wf .k-post,.wf .k-step,.wf .k-faq,.wf .k-area{background:#fff;color:#14171f;border:1px solid #d5dae5;border-radius:var(--r);--ico:var(--st)}
+.wf .k-review{padding:26px;display:grid;gap:14px;align-content:start}.wf .k-review .st{display:flex;gap:2px}.wf .k-review svg.i{fill:var(--ico)}.wf .k-review .q{color:#30364a}
+.wf .who{display:flex;gap:12px;align-items:center;line-height:1.35}.wf .av{width:44px;height:44px;border-radius:50%;background:var(--tint);border:1px solid #c7ccd8;flex:none}.wf .who small{display:block;color:#4a5162;font-size:13px}
+.wf .k-feature,.wf .k-step{padding:26px;display:grid;gap:10px;align-content:start}.wf .fi{width:52px;height:52px;border-radius:var(--r);background:var(--tint);display:grid;place-items:center;font-size:22px}
+.wf .k-feature b,.wf .k-step b{font-size:19px;line-height:1.3}.wf .k-feature p,.wf .k-step p,.wf .k-faq p{color:#4a5162;font-size:15px}
+.wf .steps{counter-reset:st}.wf .k-step{counter-increment:st}.wf .k-step .n{width:44px;height:44px;border-radius:50%;background:var(--p);color:var(--onp);display:grid;place-items:center;font-weight:700;font-size:18px}.wf .k-step .n::before{content:counter(st)}
+.wf .k-project,.wf .k-post{overflow:hidden;display:flex;flex-direction:column}.wf .k-project .k-img,.wf .k-post .k-img{min-height:220px;border:0;border-bottom:1px solid #d5dae5;border-radius:0}
+.wf .tag{font-size:13px;font-weight:600;color:var(--pt)}
+.wf .k-area{display:flex;gap:10px;align-items:center;padding:14px 16px;font-weight:500}.wf .k-area .tx{flex:1}
+.wf .faqs{display:grid;gap:12px}.wf .k-faq{padding:20px 22px;display:grid;gap:8px}.wf .qh{display:flex;justify-content:space-between;gap:16px;align-items:center}.wf .qh b{font-size:17px;line-height:1.35}
+.wf .t-faq .hero,.wf .t-contact .hero,.wf .t-areas .hero{align-items:start}.wf .t-faq .hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.wf .t-areas .hero,.wf .t-contact .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wf .t-areas .k-img{min-height:460px}.wf .t-contact .zm .k-img{min-height:220px}.wf .t-contact .zinfo{gap:14px}.wf .t-contact .zinfo .k-note{font-size:17px}
+.wf .t-faq .l-center,.wf .t-areas .l-center,.wf .t-contact .l-center{grid-template-columns:minmax(0,820px)}
+.wf .k-col b{display:block;font-size:16px;margin-bottom:14px}.wf .k-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;opacity:.86}
+.wf .k-social{display:flex;gap:8px;flex-wrap:wrap}.wf .k-social span{border:1px solid currentColor;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500}
+.wf .t-footer{padding-block:64px 26px}.wf .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:56px}.wf .t-footer .k-p{font-size:15px}.wf .t-footer .cz{gap:18px}
+.wf .t-footer .zbt{border-top:1px solid color-mix(in srgb,var(--fg) 22%,transparent);margin-top:48px;padding-top:22px;font-size:14px;gap:10px 28px}
+.wf section.t-hero2{--fg:#fff;--mut:#eef0f5;--btn:#fff;--bfg:#14171f;--out:#fff;--ico:#fff;min-height:640px;display:flex;align-items:center;padding-block:110px;overflow:hidden;
+background:linear-gradient(90deg,color-mix(in srgb,var(--pt) 90%,transparent) 0%,color-mix(in srgb,var(--pt) 72%,transparent) 50%,color-mix(in srgb,var(--pt) 35%,transparent) 100%),linear-gradient(to top right,transparent calc(50% - 1px),#ffffff70 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#ffffff70 50%,transparent calc(50% + 1px)),#7b8497}
+.wf .t-hero2 .l-center{background:none}.wf .t-hero2.sel{outline-offset:-3px}
+.wf .bgl{position:absolute;top:20px;right:24px;background:#fff;color:#14171f;padding:6px 14px;border-radius:6px;font-weight:500;font-size:14px}
+.wf .hw{display:grid;gap:26px;max-width:700px}.wf .hw.l-center{max-width:840px;margin:0 auto;text-align:center}.wf .hw.l-center .z{justify-content:center}.wf .hw.l-center .cz{align-items:center}
+.wf .t-hero2 .k-h1{font-size:56px}.wf .t-hero2 .k-p{font-size:19px}
+.wf .hc .k-crumb{margin-bottom:-6px}
+.wf .t-crumbs{padding-block:14px;border-bottom:1px solid #e4e7ee}
+.wf .k-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}.wf .k-crumb span:last-child{color:var(--fg);font-weight:600}.wf .k-crumb i{font-style:normal;opacity:.6}
+.wf .t-pagehead{padding-block:60px 70px}.wf .t-pagehead .cz{gap:18px;max-width:820px}.wf .t-pagehead .za{margin-top:28px}
+.wf .t-textblock .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.wf .t-textblock .k-img{min-height:420px}
+.wf .t-textblock .l-center{grid-template-columns:minmax(0,820px);text-align:left}.wf .t-textblock .l-center .cz{align-items:flex-start}
+.wf .k-person{background:#fff;color:#14171f;border:1px solid #d5dae5;border-radius:var(--r);overflow:hidden}.wf .k-person .k-img{min-height:240px;border:0;border-bottom:1px solid #d5dae5;border-radius:0}
+.wf .k-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.wf .k-filter span{border:1px solid #c3c9d6;background:#fff;color:#14171f;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500}.wf .k-filter span:first-child{background:var(--p);color:var(--onp);border-color:var(--p)}
+.wf .k-h3{font-size:22px;line-height:1.3;font-weight:700}
+.wf .k-quote{border-left:4px solid var(--p);background:var(--tint);padding:18px 22px;border-radius:0 var(--r) var(--r) 0;font-size:18px;font-weight:500;color:#14171f}
+.wf .t-posthero{padding-block:44px 64px}.wf .t-posthero .cz{align-items:center;text-align:center;max-width:880px;margin:0 auto 36px;gap:16px}.wf .t-posthero .k-note{color:var(--mut);font-size:15px}
+.wf .t-posthero .k-crumb{justify-content:center}.wf .ps{display:block}.wf .t-posthero .k-img{min-height:540px}
+.wf .t-article{padding-block:20px 84px}.wf .t-article .cz{align-items:stretch;max-width:760px;margin:0 auto;gap:18px}.wf .t-article .k-h2{font-size:30px;margin-top:22px}.wf .t-article .k-h3{margin-top:8px}.wf .t-article .k-p{max-width:none;color:#30364a}.wf .t-article .k-img{min-height:380px}
+.wf .z:empty,.wf .cz:empty,.wf .hs:empty,.wf .grid:empty{display:none}
+</style></head><body>
+<div id="app">
+<header class="bar"><h1>LocalSite Blueprint</h1>
+<select id="pgsel" class="psel" aria-label="Page"></select>
+<div class="row"><button class="b ic" id="undo" aria-label="Undo" title="Undo"></button><button class="b ic" id="redo" aria-label="Redo" title="Redo"></button></div>
+<button class="b" id="vfill" aria-pressed="false" title="Show the company information in place of the brackets">Preview with info</button>
+<button class="b main" id="exp" aria-expanded="false">Export</button></header>
+<main id="stage" aria-label="Wireframe"><div id="fit"><div class="wfbox"><div id="wf" class="wf ed"></div></div></div></main>
+<aside class="panel"><div class="tabs" role="tablist"><button role="tab" data-tab="sec">Sections</button><button role="tab" data-tab="pg">Pages</button><button role="tab" data-tab="el">Edit</button><button role="tab" data-tab="col">Style</button><button role="tab" data-tab="info">Info</button></div><div id="pane"></div></aside>
+</div>
+<div id="menu" hidden>
+<button data-x="copy">Copy prompt<small>Every page, detailed text for AI</small></button>
+<button data-x="md">Save prompt (.md)<small>The same prompt as a file</small></button>
+<button data-x="shot">Save screenshot<small>Full screenshot of the page that is open</small></button>
+<button data-x="json">Save project file (.json)<small>Open it here later to keep editing</small></button>
+<button data-x="open">Open project file<small>A .json file you saved before</small></button>
+<button data-x="html">Download this page (.html)<small>Only the page, without the editor</small></button>
+<button data-x="reset">Reset to the starting design<small>You can reverse this with Undo</small></button>
+</div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Project file">
+<div id="toast" role="status" hidden></div>
+<div id="deskonly" role="dialog" aria-modal="true" aria-labelledby="deskonly-text"><p id="deskonly-text">Please open this on the desktop version. It is not available on mobile.</p></div>
+<script>{
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const P={phone:'M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2.500 2a15 15 0 0 0 6.500 6.500L15 13z',pin:'M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13zM12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',star:'M12 3l2.800 5.700 6.200.9-4.500 4.400 1 6.200L12 17.300 6.500 20.200l1-6.200L3 9.600l6.200-.9z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM8.500 12l2.500 2.500 4.500-5',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v5M12 8v.1',mail:'M3 5h18v14H3zM3 6l9 7 9-7',check:'M5 12l5 5L20 7',menu:'M4 6h16M4 12h16M4 18h16',chev:'M6 9l6 6 6-6',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',off:'M3 3l18 18M10 5.200A9 9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.600M6 7a17 17 0 0 0-4 5s4 7 10 7a9 9 0 0 0 4-1',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',redo:'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3'};
+P.arrow='M5 12h14M13 6l6 6-6 6';
+const ic=n=>P[n]?`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`:'';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const KN={h1:'Main heading (H1)',h2:'Heading (H2)',h3:'Subheading (H3)',quote:'Quote or tip',p:'Paragraph',btn:'Button (filled)',outline:'Button (outline)',note:'Icon and text',rating:'Rating',badge:'Badge',link:'Menu link',logo:'Logo',img:'Image',form:'Form',partner:'Partner logo',card:'Service card',stat:'Number',list:'Checklist',review:'Review card',feature:'Feature card',project:'Project card',step:'Step',area:'City link',faq:'Question and answer',post:'Blog post card',col:'Link column',social:'Social links',crumb:'Breadcrumb',person:'Team member',filter:'Filter buttons'};
+const KD={h1:{t:'[Main Service] in [City], [State]'},h3:{t:'Subheading'},quote:{t:'A tip, quote or key point that stands out from the text.'},h2:{t:'Section heading for [Company Name]'},p:{t:'Paragraph about [Main Service] in [City].'},btn:{t:'Get a Quote'},outline:{t:'Call [Phone]',i:'phone'},note:{t:'Short note',i:'info'},rating:{t:'Google [Google Rating]'},badge:{t:'Highlight'},link:{t:'New link',items:[]},logo:{t:'LOGO'},img:{t:'Image'},form:{t:'Get a Free Quote',items:['Name','Phone','Email','Project details'],submit:'Send Request'},partner:{t:'Brand logo'},card:{t:'Service name',sub:'Short description of this service and who it is for.',submit:'Learn more about this service'},stat:{t:'[Years in Business]+',sub:'Years in business'},list:{t:'',items:['Licensed and insured','Free written estimates','Local team in [City]']},review:{t:'Review text copied word for word from Google or Yelp. Keep it to three or four lines.',sub:'Reviewer name',submit:'Google review'},feature:{t:'Feature title',sub:'One or two lines about this reason to choose the company.',i:'check'},project:{t:'Project name',sub:'City, [State]',submit:'Service name'},step:{t:'Step title',sub:'One or two lines about this step.'},area:{t:'City name'},faq:{t:'Question customers often ask?',sub:'Short, clear answer in two or three lines.'},post:{t:'Blog post title',sub:'One or two lines from the start of the article.',submit:'Post date'},col:{t:'Column heading',items:['Link 1','Link 2','Link 3']},social:{t:'',items:['Facebook','Instagram','YouTube','Yelp']},crumb:{t:'',items:['Home','Page name']},person:{t:'Team member name',sub:'Role'},filter:{t:'',items:['All','Category 1','Category 2','Category 3']}};
+const TL={stat:'Number',card:'Title',feature:'Title',project:'Title',step:'Title',post:'Title',review:'Review text',faq:'Question',col:'Column heading',person:'Name'},SL={stat:'Label',review:'Reviewer name',faq:'Answer',project:'Location',post:'Excerpt',person:'Role'},ML={card:'Link text',review:'Review source',project:'Category',post:'Date',form:'Button text'},IL={link:'Dropdown links',form:'Form fields',list:'List items',col:'Links',social:'Social networks',crumb:'Breadcrumb links',filter:'Filter options'};
+const NOTXT={list:1,social:1,crumb:1,filter:1};
+const TN={topbar:'Top bar',brand:'Logo row',nav:'Navigation menu',header2:'Header v2 (menu)',hero:'Hero section',hero2:'Hero v2 (background image)',crumbs:'Breadcrumb',pagehead:'Page header',posthero:'Blog post header',article:'Article text',textblock:'Text block',team:'Team',logos:'Logo strip',about:'About us',services:'Services',reviews:'Reviews',why:'Why choose us',projects:'Projects',process:'How we work',areas:'Service areas',faq:'FAQ',blog:'Blog',cta:'Call to action',contact:'Contact',footer:'Footer',blank:'Content section'};
+const ZN={l:'Left side',r:'Right side',n:'Menu links',c:'Main text',a:'Buttons',tr:'Trust row',s:'Side area',fi:'Featured image',rt:'Article content',g:'Cards',lg:'Logos',li:'Checklist',st:'Numbers',ar:'Cities',q:'Questions',info:'Contact details',m:'Map',fb:'Brand column',fc:'Link columns',bt:'Bottom bar'};
+const ICO={'':'None',phone:'Phone',pin:'Location',clock:'Clock',star:'Star',shield:'Licence',info:'Info',mail:'Email',check:'Check'};
+const E=(k,o={})=>({id:uid(),k,...structuredClone(KD[k]),...o});
+const mk={
+topbar:()=>({bg:'primary',z:{l:[E('note',{t:'[Opening Hours]',i:'clock'}),E('note',{t:'Weekend note / other note',i:''})],r:[E('note',{t:'Service areas: [City] and nearby',i:'pin'})]}}),
+brand:()=>({bg:'white',z:{l:[E('logo')],r:[E('note',{t:'Since [Since Year] / Licensed [License No]',i:'shield'}),E('rating',{t:'Google [Google Rating] / Yelp [Yelp Rating]'}),E('btn'),E('outline')]}}),
+nav:()=>({bg:'white',z:{l:[['Home'],['Services',['Service 1','Service 2','Service 3','Service 4']],['Service Areas',['City 1','City 2','City 3','City 4']],['Projects'],['Reviews'],['Why Us'],['How We Work'],['About Us'],['Contact']].map(([t,items=[]])=>E('link',{t,items})),r:[]}}),
+header2:()=>({bg:'white',z:{l:[E('note',{t:'Google [Google Rating]',i:'star'}),E('note',{t:'Licensed [License No]',i:'shield'}),E('note',{t:'Licensed and insured',i:'check'}),E('note',{t:'Language note',i:''})],r:[E('note',{t:'[Phone]',i:'phone'})],lg:[E('logo')],n:[['Services',['Service 1','Service 2','Service 3','Service 4']],['Service Areas',['City 1','City 2','City 3','City 4']],['Projects'],['Reviews'],['About Us',['Our story','Our team']],['Contact']].map(([t,items=[]])=>E('link',{t,items})),a:[E('outline',{t:'[Phone]',i:''}),E('btn',{t:'Get a Free Quote'})]}}),
+hero:()=>({bg:'tint',layout:'split',z:{c:[E('badge',{t:'Free estimates in [City]',i:'check'}),E('h1'),E('p',{t:'[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Our team handles [Service 1], [Service 2] and [Service 3], from the first estimate to the final clean-up. Call us or fill in the form to get a free quote.'})],a:[E('btn',{t:'Get a Free Quote'}),E('outline')],tr:[E('rating'),E('rating',{t:'Yelp [Yelp Rating]'}),E('note',{t:'Licensed and insured',i:'shield'})],s:[E('form')]}}),
+crumbs:()=>({bg:'white',z:{c:[E('crumb')]}}),
+posthero:()=>({bg:'white',z:{c:[E('crumb',{items:['Home','Blog','[Post Title]']}),E('h1',{t:'[Post Title]'}),E('p',{t:'One or two sentences that sum up what the reader will learn.'}),E('note',{t:'By [Author Name] · [Post Date] · [Read Time] min read',i:''})],fi:[E('img',{t:'Featured image'})]}}),
+article:()=>({bg:'white',z:{rt:[E('p',{t:'Intro paragraph: answer the main question of the post in two or three sentences, using the main keyword once.'}),E('h2',{t:'First section heading'}),E('p',{t:'Body text for this section. Short paragraphs of two to four sentences.'}),E('list',{items:['Key point one','Key point two','Key point three']}),E('h3',{t:'Subheading inside the section'}),E('p',{t:'More detail under the subheading.'}),E('h2',{t:'Second section heading'}),E('p',{t:'Body text for this section.'}),E('img',{t:'Image inside the article'}),E('quote'),E('p',{t:'Body text after the image.'}),E('h2',{t:'Frequently Asked Questions'}),...[['First question readers ask about this topic?','Short, clear answer in two or three lines.'],['Second question readers ask?','Short, clear answer.'],['Third question readers ask?','Short, clear answer.']].map(([t,sub])=>E('faq',{t,sub})),E('h2',{t:'Conclusion'}),E('p',{t:'Closing paragraph that links to the related service page and invites the reader to get a free quote.'})]}}),
+pagehead:()=>({bg:'tint',z:{c:[E('crumb'),E('h1',{t:'Page title'}),E('p',{t:'One or two lines about this page.'})],a:[]}}),
+textblock:()=>({bg:'white',layout:'split',z:{c:[E('h2',{t:'Text block heading'}),E('p',{t:'First paragraph.'}),E('p',{t:'Second paragraph.'})],li:[E('list')],s:[E('img')]}}),
+team:()=>({bg:'white',z:{c:[E('h2',{t:'Meet the [Company Name] Team'}),E('p',{t:'The people who plan and do the work.'})],g:[1,2,3,4].map(n=>E('person',{t:'Team member '+n}))}}),
+hero2:()=>({bg:'primary',layout:'split',z:{c:[E('badge',{t:'Free estimates in [City]',i:'check'}),E('h1'),E('p',{t:'[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Our team handles [Service 1], [Service 2] and [Service 3], from the first estimate to the final clean-up. Call us today to get a free quote.'})],a:[E('btn',{t:'Get a Free Quote'}),E('outline')],tr:[E('rating'),E('rating',{t:'Yelp [Yelp Rating]'}),E('note',{t:'Licensed and insured',i:'shield'})]}}),
+logos:()=>({bg:'white',z:{c:[E('p',{t:'Certified partner of the brands we install'})],lg:[1,2,3,4,5,6].map(n=>E('partner',{t:'Brand logo '+n}))}}),
+about:()=>({bg:'white',layout:'reverse',z:{c:[E('badge',{t:'Serving [City] since [Since Year]',i:'check'}),E('h2',{t:'About [Company Name]'}),E('p',{t:'[Company Name] is a licensed [Main Service] company based in [City], [State]. Short paragraph about how the company started and what it does best.'}),E('p',{t:'Second paragraph about the team, the quality of work and the areas served.'})],li:[E('list')],st:[E('stat'),E('stat',{t:'[Projects Done]+',sub:'Projects completed'}),E('stat',{t:'[Google Rating]',sub:'Google rating'})],a:[E('btn',{t:'More About Us'}),E('outline')],s:[E('img',{t:'Team or owner photo'})]}}),
+services:()=>({bg:'tint',z:{c:[E('h2',{t:'[Company Name] Services in [City]'}),E('p',{t:'Short intro to the services [Company Name] offers in [City] and nearby areas.'})],g:[1,2,3,4,5,6].map(n=>E('card',{t:'Service '+n,sub:'Short description of Service '+n+' and who it is for.',submit:'Learn more about Service '+n})),a:[E('btn',{t:'Get a Free Quote'}),E('outline')]}}),
+reviews:()=>({bg:'white',z:{c:[E('h2',{t:'What Clients Say About [Company Name]'}),E('p',{t:'Real reviews from customers in [City] and nearby areas.'})],tr:[E('rating'),E('rating',{t:'Yelp [Yelp Rating]'})],g:['Google review','Yelp review','Google review'].map(submit=>E('review',{submit})),a:[E('outline',{t:'Read All Reviews',i:'star'})]}}),
+why:()=>({bg:'tint',z:{c:[E('h2',{t:'Why Choose [Company Name]'}),E('p',{t:'Short paragraph on what makes [Company Name] different from other [Main Service] companies in [City].'})],g:[['shield','Licensed and insured','Licence [License No]. Short line about insurance and safety.'],['star','Top rated in [City]','[Google Rating] stars on Google from real customers.'],['clock','On time and tidy','Short line about schedules, communication and clean-up.'],['check','Clear written pricing','Short line about free estimates and no hidden costs.']].map(([i,t,sub])=>E('feature',{i,t,sub})),a:[E('btn',{t:'Get a Free Quote'})]}}),
+projects:()=>({bg:'white',z:{c:[E('h2',{t:'Recent Projects by [Company Name]'}),E('p',{t:'Real photos of recent work in [City] and nearby areas.'})],g:[1,2,3,4,5,6].map(n=>E('project',{t:'Project '+n,sub:'City '+n+', [State]',submit:'Service '+n})),a:[E('outline',{t:'View All Projects',i:''})]}}),
+process:()=>({bg:'tint',z:{c:[E('h2',{t:'How [Company Name] Works'}),E('p',{t:'From the first call to the finished job in four clear steps.'})],g:[['Free estimate','Call or fill in the form. We visit, listen and measure.'],['Clear written quote','You get a detailed price with no hidden costs.'],['Scheduled work','We agree on a start date and keep you updated.'],['Final walkthrough','We check every detail with you and clean up.']].map(([t,sub])=>E('step',{t,sub})),a:[E('btn',{t:'Get a Free Quote'})]}}),
+areas:()=>({bg:'white',layout:'split',z:{c:[E('h2',{t:'Areas [Company Name] Serves'}),E('p',{t:'[Company Name] provides [Main Service] in [City] and these nearby cities. Each city links to its own page.'})],ar:[1,2,3,4,5,6,7,8].map(n=>E('area',{t:'City '+n})),a:[E('outline',{t:'See All Service Areas',i:'pin'})],s:[E('img',{t:'Google Map of the service area'})]}}),
+faq:()=>({bg:'tint',layout:'split',z:{c:[E('h2',{t:'Questions About [Main Service] in [City]'}),E('p',{t:'Answers to what customers ask most. Still have a question? Call us.'})],a:[E('outline')],q:[['How much does [Main Service] cost in [City]?','Short, honest answer with a typical price range or what affects the price.'],['How long does a typical project take?','Short answer with a usual time range.'],['Are you licensed and insured?','Yes. Licence [License No]. Short line about insurance.'],['Which areas do you serve?','[City] and nearby cities. Link to the service areas page.'],['Do you offer free estimates?','Short answer about how estimates work.']].map(([t,sub])=>E('faq',{t,sub}))}}),
+blog:()=>({bg:'white',z:{c:[E('h2',{t:'[Industry] Tips From [Company Name]'}),E('p',{t:'Helpful guides for customers in [City].'})],g:[1,2,3].map(n=>E('post',{t:'Blog post title '+n})),a:[E('outline',{t:'Read All Articles',i:''})]}}),
+cta:()=>({bg:'primary',z:{c:[E('h2',{t:'Ready to Start Your Project in [City]?'}),E('p',{t:'Get a free, no-obligation quote from [Company Name] today.'})],a:[E('btn',{t:'Get a Free Quote'}),E('outline')]}}),
+contact:()=>({bg:'white',layout:'split',z:{c:[E('h2',{t:'Contact [Company Name] in [City]'}),E('p',{t:'Call us, send a message or visit our office.'})],info:[['pin','[Address]'],['phone','[Phone]'],['mail','[Email]'],['clock','[Opening Hours]']].map(([i,t])=>E('note',{i,t})),m:[E('img',{t:'Google Map'})],s:[E('form',{t:'Request a Free Quote',items:['Name','Phone','Email','Service needed','Project details']})]}}),
+footer:()=>({bg:'primary',z:{fb:[E('logo'),E('p',{t:'One or two sentences about [Company Name] and the areas it serves.'}),E('rating',{t:'Google [Google Rating] / Yelp [Yelp Rating]'}),E('social')],fc:[['Services',[1,2,3,4,5,6].map(n=>'Service '+n)],['Service Areas',[1,2,3,4,5,6].map(n=>'City '+n)],['Company',['Home','About Us','Projects','Reviews','Blog','Contact']],['Contact',['[Address]','[Phone]','[Email]','[Opening Hours]']]].map(([t,items])=>E('col',{t,items})),bt:[E('note',{t:'© [Current Year] [Company Name]. All rights reserved.',i:''}),E('note',{t:'Licence [License No]',i:''}),E('note',{t:'Privacy Policy',i:''}),E('note',{t:'Terms of Service',i:''})]}}),
+blank:()=>({bg:'white',z:{c:[E('h2'),E('p')],g:[E('img'),E('img'),E('img')]}})};
+const ORDER=['topbar','brand','nav','hero2','logos','about','services','reviews','why','projects','process','areas','faq','blog','cta','contact','footer'];
+const sec=t=>({id:uid(),type:t,name:TN[t],...mk[t]()});
+const X=(t,o={})=>{const s=sec(t),{z,...r}=o;Object.assign(s,r);if(z)Object.assign(s.z,z);return s};
+const Q=a=>a.map(([t,sub])=>E('faq',{t,sub})),CR=a=>[E('crumb',{items:a})];
+const PGT={
+home:{name:'Home',url:'/',secs:()=>ORDER.slice(3,16).map(sec)},
+service:{name:'Service page',url:'/services/[service-slug]/',secs:()=>[
+ X('hero',{z:{c:[...CR(['Home','Services','[Service Name]']),E('h1',{t:'[Service Name] in [City], [State]'}),E('p',{t:'[Company Name] provides professional [Service Name] for homes and businesses in [City] and nearby areas. Get a free, written quote today.'})]}}),
+ X('textblock',{name:'Service overview',z:{c:[E('h2',{t:'[Service Name] Services by [Company Name]'}),E('p',{t:'Explain what this service is, who needs it and which problems it solves. Use real details from the company.'}),E('p',{t:'Second paragraph about the materials, brands or methods the company uses for [Service Name].'})],li:[E('list',{items:['Free, written estimate','Licensed and insured team','Workmanship warranty']})],s:[E('img',{t:'Photo of this service'})]}}),
+ X('services',{name:'Service types',z:{c:[E('h2',{t:'Types of [Service Name] We Offer'}),E('p',{t:'Short intro to the options within this service.'})],g:[1,2,3].map(n=>E('card',{t:'Service type '+n,sub:'Short description of this option and when it is the right choice.',submit:''})),a:[]}}),
+ X('why',{bg:'white',z:{c:[E('h2',{t:'Why Choose [Company Name] for [Service Name]'}),E('p',{t:'Short paragraph on what makes [Service Name] better with [Company Name].'})]}}),
+ X('process',{z:{c:[E('h2',{t:'Our [Service Name] Process'}),E('p',{t:'What customers can expect from the first call to the finished job.'})]}}),
+ X('textblock',{name:'Cost guide',bg:'white',layout:'center',z:{c:[E('h2',{t:'How Much Does [Service Name] Cost in [City]?'}),E('p',{t:'Give a typical price range and explain what changes the price.'}),E('p',{t:'Invite the reader to get an exact, free quote.'})],li:[E('list',{items:['Size of the project','Materials and brands','Permits and site access']})],s:[]}}),
+ X('projects',{bg:'tint',z:{c:[E('h2',{t:'[Service Name] Projects in [City]'}),E('p',{t:'Real photos of recent [Service Name] work.'})],g:[1,2,3].map(n=>E('project',{t:'Project '+n,sub:'City '+n+', [State]',submit:'[Service Name]'}))}}),
+ X('reviews',{z:{c:[E('h2',{t:'What Clients Say About Our [Service Name] Work'}),E('p',{t:'Real reviews from customers who hired us for [Service Name].'})]}}),
+ X('areas',{bg:'tint',z:{c:[E('h2',{t:'[Service Name] in [City] and Nearby Areas'}),E('p',{t:'We offer [Service Name] in these cities. Each city links to its own page.'})]}}),
+ X('faq',{bg:'white',z:{c:[E('h2',{t:'[Service Name] FAQs'}),E('p',{t:'Answers to what customers ask most about [Service Name].'})],q:Q([['How much does [Service Name] cost in [City]?','Short answer with a typical price range.'],['How long does [Service Name] take?','Short answer with a usual time range.'],['Do you offer a warranty on [Service Name]?','Short answer about the warranty.'],['Do I need a permit for [Service Name] in [City]?','Short answer about local permits.'],['Do you offer free estimates for [Service Name]?','Short answer about how estimates work.']])}}),
+ X('services',{name:'Related services',bg:'tint',z:{c:[E('h2',{t:'Other Services From [Company Name]'}),E('p',{t:'Customers who need [Service Name] often ask about these too.'})],g:[1,2,3].map(n=>E('card',{t:'Service '+n,sub:'Short description of Service '+n+'.',submit:'Learn more about Service '+n})),a:[]}}),
+ X('cta',{z:{c:[E('h2',{t:'Ready for [Service Name] in [City]?'}),E('p',{t:'Get a free, no-obligation quote from [Company Name] today.'})]}})]},
+area:{name:'Service area page',url:'/service-areas/[city-slug]/',secs:()=>[
+ X('hero',{z:{c:[...CR(['Home','Service Areas','[City Name]']),E('h1',{t:'[Main Service] in [City Name], [State]'}),E('p',{t:'[Company Name] provides [Main Service] for homes and businesses in [City Name]. Local team, free estimates and clear pricing.'})]}}),
+ X('textblock',{name:'Local intro',z:{c:[E('h2',{t:'Your Local [Main Service] Company in [City Name]'}),E('p',{t:'Write about the work done in [City Name]: neighbourhoods served, local home styles, permits and weather. This text is unique for each city.'}),E('p',{t:'Second paragraph about how long the company has worked in [City Name] and what customers there ask for.'})],li:[E('list',{items:['Free estimates in [City Name]','Familiar with [City Name] permits','Licensed and insured']})],s:[E('img',{t:'Photo of a project in [City Name]'})]}}),
+ X('services',{z:{c:[E('h2',{t:'Our Services in [City Name]'}),E('p',{t:'Every service we offer is available in [City Name].'})]}}),
+ X('why',{bg:'white',z:{c:[E('h2',{t:'Why [City Name] Customers Choose [Company Name]'}),E('p',{t:'Short paragraph on why local customers trust the company.'})]}}),
+ X('projects',{bg:'tint',z:{c:[E('h2',{t:'Recent Projects in [City Name]'}),E('p',{t:'Real photos of work done in and around [City Name].'})],g:[1,2,3].map(n=>E('project',{t:'Project '+n,sub:'[City Name], [State]',submit:'Service '+n}))}}),
+ X('reviews',{z:{c:[E('h2',{t:'Reviews From [City Name] Customers'}),E('p',{t:'Real reviews from customers in and around [City Name].'})]}}),
+ X('areas',{bg:'tint',z:{c:[E('h2',{t:'Areas Near [City Name] We Serve'}),E('p',{t:'We also work in these nearby cities.'})],s:[E('img',{t:'Google Map of [City Name] and nearby areas'})]}}),
+ X('faq',{bg:'white',z:{c:[E('h2',{t:'[Main Service] in [City Name]: Common Questions'}),E('p',{t:'Answers for customers in [City Name].'})],q:Q([['Do you serve all of [City Name]?','Short answer listing the neighbourhoods served.'],['Do I need a permit in [City Name]?','Short answer about local permits.'],['How soon can you start in [City Name]?','Short answer about scheduling.'],['How much does [Main Service] cost in [City Name]?','Short answer with a typical price range.'],['Do you offer free estimates in [City Name]?','Short answer about how estimates work.']])}}),
+ X('cta',{z:{c:[E('h2',{t:'Ready to Start Your Project in [City Name]?'}),E('p',{t:'Get a free, no-obligation quote from [Company Name] today.'})]}})]},
+about:{name:'About',url:'/about/',secs:()=>[
+ X('pagehead',{z:{c:[...CR(['Home','About Us']),E('h1',{t:'About [Company Name]'}),E('p',{t:'Who the company is, where it works and since when.'})]}}),
+ X('about',{name:'Our story',z:{c:[E('badge',{t:'Serving [City] since [Since Year]',i:'check'}),E('h2',{t:'Our Story'}),E('p',{t:'How and why the company started, and how it has grown.'}),E('p',{t:'What the company believes in and how it treats customers.'})],a:[E('btn',{t:'Get a Free Quote'}),E('outline')],s:[E('img',{t:'Owner or team photo'})]}}),
+ X('why',{name:'Our values',bg:'tint',z:{c:[E('h2',{t:'What We Stand For'}),E('p',{t:'The values that guide every job.'})],a:[]}}),
+ sec('team'),
+ X('logos',{name:'Licences and certifications',z:{c:[E('p',{t:'Licences, certifications and brand partners'})]}}),
+ X('reviews',{bg:'tint'}),sec('areas'),sec('cta')]},
+contact:{name:'Contact',url:'/contact/',secs:()=>[
+ X('pagehead',{z:{c:[...CR(['Home','Contact']),E('h1',{t:'Contact [Company Name]'}),E('p',{t:'Call, email or send the form below. Short line on how quickly the team replies.'})]}}),
+ X('contact',{z:{c:[E('h2',{t:'Request a Free Quote'}),E('p',{t:'Fill in the form or use the details below.'})],s:[E('form',{t:'Tell Us About Your Project',items:['Name','Phone','Email','Service needed','Project details']})]}}),
+ X('areas',{bg:'tint'}),
+ X('faq',{bg:'white',z:{c:[E('h2',{t:'Before You Contact Us'}),E('p',{t:'Quick answers to common questions.'})],a:[],q:Q([['How quickly will you reply?','Short answer about reply times.'],['Do you offer free estimates?','Short answer about how estimates work.'],['Which areas do you serve?','[City] and nearby cities. Link to the service areas.']])}})]},
+projects:{name:'Projects',url:'/projects/',secs:()=>[
+ X('pagehead',{z:{c:[...CR(['Home','Projects']),E('h1',{t:'Our [Main Service] Projects in [City]'}),E('p',{t:'Real photos of work by [Company Name] across [City] and nearby areas.'})]}}),
+ X('projects',{name:'Project gallery',z:{c:[E('filter',{items:['All projects','Service 1','Service 2','Service 3','Service 4']})],g:[1,2,3,4,5,6,7,8,9].map(n=>E('project',{t:'Project '+n,sub:'City '+n+', [State]',submit:'Service '+((n-1)%4+1)})),a:[E('outline',{t:'Load More Projects',i:''})]}}),
+ X('reviews',{bg:'tint'}),sec('cta')]},
+reviews:{name:'Reviews',url:'/reviews/',secs:()=>[
+ X('pagehead',{z:{c:[...CR(['Home','Reviews']),E('h1',{t:'[Company Name] Reviews'}),E('p',{t:'What customers in [City] say about working with us.'})]}}),
+ X('reviews',{name:'All reviews',z:{c:[E('h2',{t:'Ratings on Google and Yelp'}),E('p',{t:'Every review is shown word for word, with the reviewer name and source.'})],g:[1,2,3,4,5,6,7,8,9].map(n=>E('review',{submit:n%3==2?'Yelp review':'Google review'})),a:[E('btn',{t:'Leave a Review on Google'}),E('outline',{t:'Read All Reviews on Google',i:'star'})]}}),
+ sec('cta')]},
+blog:{name:'Blog',url:'/blog/',secs:()=>[
+ X('pagehead',{z:{c:[...CR(['Home','Blog']),E('h1',{t:'[Industry] Tips and Guides'}),E('p',{t:'Helpful articles from [Company Name] for customers in [City].'})]}}),
+ X('blog',{name:'Article list',z:{c:[],g:[1,2,3].map(n=>E('post',{t:'Blog post title '+n})),a:[]}}),
+ sec('cta')]},
+post:{name:'Blog post',url:'/blog/[post-slug]/',secs:()=>[
+ sec('posthero'),sec('article'),
+ X('blog',{name:'Related articles',bg:'tint',z:{c:[E('h2',{t:'Related Articles'}),E('p',{t:'More guides on the same topic.'})],g:[1,2,3].map(n=>E('post',{t:'Related post title '+n})),a:[]}}),
+ X('cta',{z:{c:[E('h2',{t:'Need Help With [Main Service] in [City]?'}),E('p',{t:'Get a free, no-obligation quote from [Company Name] today.'})]}})]}};
+const mkPage=k=>({id:uid(),name:PGT[k].name,url:PGT[k].url,secs:PGT[k].secs()});
+const fresh=()=>{const pages=Object.keys(PGT).map(mkPage);return{v:10,color:{p:'#1f284a',s:'#e0503a',two:false,r:10,font:'Inter'},info:{'Company Name':'','Main Service':'','City':'','State':'','Phone':'','Opening Hours':'','Since Year':'','License No':'','Google Rating':'','Yelp Rating':'','Years in Business':'','Projects Done':'','Industry':'','Address':'','Email':''},head:[sec('header2')],foot:[sec('footer')],pages,cur:pages[0].id}};
+let S=fresh(),sel=null,tab='sec',fill=false,past=[],fut=[],lastK='',lastT=0,dl=null,edT=null;
+
+/* data checks for opened files */
+const FONTS=['Roboto','Open Sans','Inter','Lato','Montserrat','Poppins','Raleway','Nunito','Oswald','Source Sans 3'];
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+const OLDT={'[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Call us or fill in the form to get a free quote.':'[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Our team handles [Service 1], [Service 2] and [Service 3], from the first estimate to the final clean-up. Call us or fill in the form to get a free quote.','[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Call us today to get a free quote.':'[Company Name] provides [Main Service] for homes and businesses in [City] and nearby areas. Our team handles [Service 1], [Service 2] and [Service 3], from the first estimate to the final clean-up. Call us today to get a free quote.'};
+const vs=s=>{const base=mk[s.type](),z={};for(const k in base.z)z[k]=(Array.isArray(s.z[k])?s.z[k]:[]).filter(e=>e&&KD[e.k]).map(e=>({id:uid(),k:e.k,t:OLDT[e.t]||String(e.t??''),i:P[e.i]?e.i:'',items:Array.isArray(e.items)?e.items.map(String):[],submit:String(e.submit??''),sub:String(e.sub??''),hide:!!e.hide,size:+e.size||100,...(hex(e.c)?{c:e.c}:{})}));
+  return{id:uid(),type:s.type,name:String(s.name||TN[s.type]),hide:!!s.hide,bg:['white','tint','primary','secondary'].includes(s.bg)?s.bg:'white',...(base.layout?{layout:['split','reverse','center'].includes(s.layout)?s.layout:'split'}:{}),z}};
+const clean=a=>(Array.isArray(a)?a:[]).filter(s=>s&&mk[s.type]&&s.z).map(vs);
+const valid=d=>{if(!d||!d.color||!(Array.isArray(d.secs)||Array.isArray(d.pages)))return null;const f=fresh();
+ const c={p:hex(d.color.p)?d.color.p:f.color.p,s:hex(d.color.s)?d.color.s:f.color.s,two:!!d.color.two,r:Math.min(28,Math.max(0,+d.color.r||0)),font:FONTS.includes(d.color.font)?d.color.font:f.color.font};
+ const info={...f.info};for(const k in d.info||{})info[k]=String(d.info[k]??'');
+ let head,foot,pages;
+ if(Array.isArray(d.pages)){head=clean(d.head);foot=clean(d.foot);pages=d.pages.filter(p=>p&&Array.isArray(p.secs)).map(p=>({id:typeof p.id=='string'&&p.id?p.id:uid(),name:String(p.name||'Page'),url:String(p.url||'/'),secs:clean(p.secs)}))}
+ else{const secs=clean(d.secs);
+  if((+d.v||1)<2){const add=['logos','about','services'].filter(t=>!secs.some(x=>x.type==t)).map(sec),h=secs.findIndex(x=>x.type=='hero');secs.splice(h<0?secs.length:h+1,0,...add)}
+  if((+d.v||1)<3)secs.push(...ORDER.slice(7).filter(t=>!secs.some(x=>x.type==t)).map(sec));
+  let a=0,b=secs.length;while(a<b&&['topbar','brand','nav'].includes(secs[a].type))a++;while(b>a&&secs[b-1].type=='footer')b--;
+  head=secs.slice(0,a);foot=secs.slice(b);pages=[{id:uid(),name:'Home',url:'/',secs:secs.slice(a,b)},...Object.keys(PGT).slice(1).map(mkPage)]}
+ if(!pages.length)pages=f.pages;
+ if((+d.v||1)<5){const b=pages.find(p=>p.name=='Blog');if(b)for(const x of b.secs)if(x.type=='blog'){x.z.c=x.z.c.filter(e=>e.k!='filter');x.z.g=x.z.g.slice(0,3);x.z.a=x.z.a.filter(e=>e.t!='Load More Articles')}
+  if(!pages.some(p=>p.name=='Blog post')){const i=pages.indexOf(b);pages.splice(i<0?pages.length:i+1,0,mkPage('post'))}}
+ if((+d.v||1)<7)for(const p of pages){const[a,b]=p.secs;const cr=a?.type=='crumbs'&&a.z.c.find(e=>e.k=='crumb');if(cr&&['Services','Service Areas'].includes(cr.items[1])&&b?.type=='hero'&&b.z.c[0]?.k=='badge'){b.z.c[0]=cr;p.secs.shift()}}
+ if((+d.v||1)<8){const home=pages.find(p=>p.url=='/'||p.name=='Home')||pages[0];const i=home?.secs.findIndex(s=>s.type=='hero');if(i==0)home.secs[i]=sec('hero2')}
+ if((+d.v||1)<9&&head.length&&head.every(s=>['topbar','brand','nav'].includes(s.type)))head=[sec('header2')];
+ if((+d.v||1)<10)for(const s of head)if(s.type=='header2'&&s.z.n){s.z.n=s.z.n.filter(e=>e.t!='Emergency');for(const e of s.z.n)if(e.t=='Projects'||e.t=='Reviews')e.items=[]}
+ return{v:10,color:c,info,head,foot,pages,cur:pages.some(p=>p.id==d.cur)?d.cur:pages[0].id}};
+
+/* colour maths */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},on=h=>con(h,'#ffffff')>=4.5?'#ffffff':con(h,'#111111')>=4.5?'#111111':con(h,'#ffffff')>con(h,'#000000')?'#ffffff':'#000000';
+const mix=(h,w,t)=>'#'+rgb(h).map(v=>Math.round(v+(w-v)*t).toString(16).padStart(2,'0')).join('');
+const dark=h=>{let c=h;for(let i=0;i<20&&con(c,'#ffffff')<5;i++)c=mix(c,0,.1);return c};
+const vars=()=>{const{p,s,two,r,font}=S.color,q=two?s:p;return`--p:${p};--onp:${on(p)};--pt:${dark(p)};--s:${q};--ons:${on(q)};--st:${dark(q)};--tint:${mix(p,255,.93)};--r:${r}px;--ff:"${FONTS.includes(font)?font:'Inter'}"`};
+
+/* draw the wireframe */
+const T=t=>esc(fill?t.replace(/\[([^\]]+)\]/g,(m,k)=>S.info[k]||m):t);
+const el=(e,ed)=>{if(e.hide)return'';
+ const css=(e.c?(e.k=='btn'?`--btn:${e.c};--bfg:${on(e.c)};`:e.k=='outline'?`--out:${e.c};`:e.k=='logo'||e.k=='badge'?`background:${e.c};color:${on(e.c)};--ico:${on(e.c)};`:e.k=='form'||e.k=='img'||['card','partner','review','project','post','faq','area','step','feature','person'].includes(e.k)?`border-color:${e.c};`:`color:${e.c};--ico:${e.c};`):'')+(e.size&&e.size!=100?`zoom:${e.size/100};`:'');
+ const at=c=>`class="k-${e.k}${ed&&sel==e.id?' sel':''}"${css?` style="${css}"`:''}${ed?` data-el="${e.id}" draggable="true"`:''}`,x=`<span class="tx">${T(e.t)}</span>`;
+ switch(e.k){
+ case'quote':return`<blockquote ${at()}>${x}</blockquote>`;
+ case'h1':case'h2':case'h3':case'p':return`<${e.k} ${at()}>${x}</${e.k}>`;
+ case'btn':case'outline':return`<a ${at()}${ed?'':' href="#"'}>${ic(e.i)}${x}</a>`;
+ case'link':return`<div ${at()}><span class="a">${x}${e.items?.length?ic('chev'):''}</span>${e.items?.length?`<div class="sub">${e.items.map(i=>`<span>${T(i)}</span>`).join('')}</div>`:''}</div>`;
+ case'rating':return`<div ${at()}><span class="st">${ic('star').repeat(5)}</span>${x}</div>`;
+ case'form':return`<div ${at()}><b class="tx">${T(e.t)}</b>${(e.items||[]).map(i=>`<div class="fld${/detail|message|describe|project/i.test(i)?' big':''}">${T(i)}</div>`).join('')}<span class="k-btn">${T(e.submit||'Send')}</span></div>`;
+ case'card':return`<div ${at()}><div class="k-img"><span>Service image</span></div><div class="cb"><b class="tx">${T(e.t)}</b><p>${T(e.sub)}</p>${e.submit?`<span class="more">${T(e.submit)}${ic('arrow')}</span>`:''}</div></div>`;
+ case'stat':return`<div ${at()}><b class="tx">${T(e.t)}</b><span>${T(e.sub)}</span></div>`;
+ case'list':return`<ul ${at()}>${(e.items||[]).map(i=>`<li>${ic('check')}${T(i)}</li>`).join('')}</ul>`;
+ case'review':return`<div ${at()}><span class="st">${ic('star').repeat(5)}</span><p class="q tx">${T(e.t)}</p><div class="who"><span class="av"></span><span><b>${T(e.sub)}</b><small>${T(e.submit)}</small></span></div></div>`;
+ case'feature':return`<div ${at()}><span class="fi">${ic(e.i||'check')}</span><b class="tx">${T(e.t)}</b><p>${T(e.sub)}</p></div>`;
+ case'step':return`<div ${at()}><span class="n"></span><b class="tx">${T(e.t)}</b><p>${T(e.sub)}</p></div>`;
+ case'project':case'post':return`<div ${at()}><div class="k-img"><span>${e.k=='post'?'Article image':'Project photo'}</span></div><div class="cb"><span class="tag">${T(e.submit)}</span><b class="tx">${T(e.t)}</b><p>${T(e.sub)}</p></div></div>`;
+ case'area':return`<div ${at()}>${ic('pin')}${x}${ic('arrow')}</div>`;
+ case'faq':return`<div ${at()}><div class="qh"><b class="tx">${T(e.t)}</b>${ic('chev')}</div><p>${T(e.sub)}</p></div>`;
+ case'col':return`<div ${at()}><b class="tx">${T(e.t)}</b><ul>${(e.items||[]).map(i=>`<li>${T(i)}</li>`).join('')}</ul></div>`;
+ case'crumb':return`<div ${at()}>${(e.items||[]).map(i=>`<span>${T(i)}</span>`).join('<i>›</i>')}</div>`;
+ case'filter':return`<div ${at()}>${(e.items||[]).map(i=>`<span>${T(i)}</span>`).join('')}</div>`;
+ case'person':return`<div ${at()}><div class="k-img"><span>Photo</span></div><div class="cb"><b class="tx">${T(e.t)}</b><p>${T(e.sub)}</p></div></div>`;
+ case'social':return`<div ${at()}>${(e.items||[]).map(i=>`<span>${T(i)}</span>`).join('')}</div>`;
+ default:return`<div ${at()}>${ic(e.i)}${x}</div>`}};
+const STK={team:1,services:1,reviews:1,why:1,projects:1,process:1,blog:1,cta:1},PAD={article:1,team:1,textblock:1,reviews:1,why:1,projects:1,process:1,areas:1,faq:1,blog:1,cta:1,contact:1};
+const draw=ed=>{const vis=list().filter(s=>!s.hide);
+ const h=vis.map(s=>{const z=(k,c='z')=>`<div class="${c} z${k}"${ed?` data-zone="${k}"`:''}>${s.z[k].map(e=>el(e,ed)).join('')}</div>`;
+  const tag=s.type=='footer'?'footer':s.type=='nav'||s.type=='header2'?'header':s.type=='topbar'||s.type=='brand'?'div':'section';
+  const inner=s.type=='crumbs'?z('c'):s.type=='posthero'?z('c','cz')+z('fi','ps'):s.type=='article'?z('rt','cz'):s.type=='pagehead'?z('c','cz')+z('a'):s.type=='textblock'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('li','cz')}</div>${z('s','hs')}</div>`:s.type=='team'?z('c','cz')+z('g','grid g4'):s.type=='hero'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('a')}${z('tr')}</div>${z('s','hs')}</div>`:s.type=='hero2'?`<span class="bgl">Background image</span><div class="hw l-${s.layout}">${z('c','cz')}${z('a')}${z('tr')}</div>`:s.type=='header2'?`<div class="htop"><div class="bar2">${z('l')}${z('r')}</div></div><div class="hmain">${z('lg')}${z('n','zn')}${z('a','za')}</div>`:s.type=='about'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('li','cz')}${z('st','stats')}${z('a')}</div>${z('s','hs')}</div>`:s.type=='logos'?z('c','cz')+z('lg','grid g6'):s.type=='areas'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('ar','grid g2')}${z('a')}</div>${z('s','hs')}</div>`:s.type=='faq'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('a')}</div>${z('q','hs faqs')}</div>`:s.type=='contact'?`<div class="hero l-${s.layout}"><div class="hc">${z('c','cz')}${z('info','cz')}${z('m','cz')}</div>${z('s','hs')}</div>`:s.type=='footer'?`<div class="fgrid">${z('fb','cz')}${z('fc','grid g4')}</div>${z('bt')}`:STK[s.type]?z('c','cz')+(s.z.tr?z('tr'):'')+(s.z.g?z('g','grid'+(s.type=='why'?' g4':s.type=='process'?' g4 steps':'')):'')+z('a'):s.type=='blank'?z('c','cz')+z('g','grid'):`<div class="bar2">${z('l')}${z('r')}</div>`;
+  return`<${tag} class="s t-${s.type} bg-${s.bg}${STK[s.type]?' stk':''}${PAD[s.type]?' pad':''}${ed&&sel==s.id?' sel':''}"${ed?` data-sec="${s.id}"`:''}>${inner}</${tag}>`}).join('');
+ return h};
+const cls=()=>'wf';
+const canvas=()=>{$('#pgsel').innerHTML=S.pages.map(p=>`<option value="${esc(p.id)}"${p.id==S.cur?' selected':''}>${esc(p.name)}</option>`).join('');const w=$('#wf');w.className=cls()+' ed';w.style.cssText=vars();w.innerHTML=draw(true);size()};
+const size=()=>{const st=$('#stage'),f=$('#fit'),w=1280,cs=getComputedStyle(st),a=st.clientWidth-parseFloat(cs.paddingLeft)*2,z=Math.min(1,a/w);f.style.width=w+'px';f.style.zoom=z};
+
+/* find and change */
+const pg=()=>S.pages.find(p=>p.id==S.cur)||S.pages[0],groups=()=>[S.head,pg().secs,S.foot],list=()=>groups().flat();
+const find=id=>{for(const sa of groups())for(const s of sa){if(s.id==id)return{s,sa};for(const k in s.z){const i=s.z[k].findIndex(e=>e.id==id);if(i>=0)return{s,sa,k,i,e:s.z[k][i],a:s.z[k]}}}return{}};
+const goPage=id=>{S.cur=id;sel=null;keep();all();$('#stage').scrollTop=0};
+let saveT=0;
+const saveShared=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{fetch('project.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).catch(()=>{})},350)};
+const keep=()=>{try{localStorage.setItem('wf-builder-1',JSON.stringify(S))}catch{}saveShared();self.claude?.hot?.snapshot?.(()=>({S}))};
+const push=k=>{const n=Date.now();if(!k||k!=lastK||n-lastT>900){past.push(JSON.stringify(S));if(past.length>80)past.shift()}fut=[];lastK=k||'';lastT=n};
+const doIt=(fn,k)=>{push(k);fn();keep();canvas();if(!k)pane();btns()};
+const btns=()=>{$('#undo').disabled=!past.length;$('#redo').disabled=!fut.length};
+const hist=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());lastK='';if(!find(sel).s)sel=null;keep();all()};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+const pick=(id,t='el')=>{sel=id;tab=t;canvas();pane()};
+const say=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(edT);edT=setTimeout(()=>t.hidden=true,3200)};
+
+/* side panel */
+const B=(a,lab,icon,o='')=>`<button class="b ${icon?'ic':''} ${o.includes('bad')?'bad':''}" data-a="${a}" ${icon?`aria-label="${lab}" title="${lab}"`:''} ${o.replace('bad','')}>${icon?ic(icon):lab}</button>`;
+const opt=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}" ${k==v?'selected':''}>${n}</option>`).join('');
+const li=(x,n,on,off,drag)=>`<div class="li ${on?'on':''} ${off?'off':''}" data-id="${x}" ${drag?'draggable="true"':''}><button class="nm" data-a="pick">${esc(n)}</button>${B('up','Move up','up')}${B('dn','Move down','down')}${B('eye',off?'Show':'Hide',off?'off':'eye')}</div>`;
+const VFAM={hero:['hero','hero2'],hero2:['hero','hero2']};
+const VDET={topbar:'hours and service area',brand:'logo, rating and buttons',nav:'page links',v1:'top bar, logo and menu',header2:'top bar, logo and menu in one row',hero:'quote form',hero2:'background image',crumbs:'page path',pagehead:'breadcrumb, heading and intro',posthero:'title and featured image',article:'article text',textblock:'heading, text and image',team:'team cards',logos:'partner logos',about:'story, checklist and photo',services:'service cards',reviews:'review cards',why:'reason cards',projects:'project cards',process:'numbered steps',areas:'city links and map',faq:'questions and answers',blog:'post cards',cta:'quote and call buttons',contact:'details, map and form',footer:'link columns',blank:'heading, text and images'};
+const vcap=t=>VDET[t]||TN[t]||t;
+const vers=t=>VFAM[t]||[t];
+const fam=t=>t=='hero'||t=='hero2'?'Hero':TN[t];
+const applyVer=(s,t)=>{const n=sec(t);n.hide=!!s.hide;if(s.name&&s.name!=TN[s.type])n.name=s.name;for(const k in n.z)if(Array.isArray(s.z?.[k]))n.z[k]=s.z[k];if(n.layout)n.layout=t=='hero2'&&!['split','center'].includes(s.layout)?'split':(['split','reverse','center'].includes(s.layout)?s.layout:n.layout);return n};
+const secRow=(s,drag=1)=>{const vs=vers(s.type);return `<div class="li secrow ${sel==s.id?'on':''} ${s.hide?'off':''}" data-id="${s.id}" ${drag?'draggable="true"':''}><div class="top"><button class="nm" data-a="pick">${esc(s.name&&s.name!=TN[s.type]?s.name:fam(s.type))}</button>${B('up','Move up','up')}${B('dn','Move down','down')}${B('eye',s.hide?'Show':'Hide',s.hide?'off':'eye')}</div><select class="in" data-ver="${s.id}" aria-label="${esc(fam(s.type))} version">${vs.map((t,i)=>`<option value="${t}" ${t==s.type?'selected':''}>v${i+1}</option>`).join('')}</select><span class="vsrc">${esc(vcap(s.type))}</span></div>`};
+const headRow=()=>{if(!S.head.length)return '<p>No sections yet.</p>';const v2=S.head.length==1&&S.head[0].type=='header2',v1=!v2&&S.head.every(s=>['topbar','brand','nav'].includes(s.type));if(!v1&&!v2)return S.head.map(s=>secRow(s)).join('');const id=S.head[0].id,off=S.head.every(s=>s.hide),on=S.head.some(s=>s.id==sel);return `<div class="li secrow ${on?'on':''} ${off?'off':''}" data-id="${id}" data-head="1"><div class="top"><button class="nm" data-a="pick">Header</button>${B('eye',off?'Show':'Hide',off?'off':'eye')}</div><select class="in" data-ver="head" aria-label="Header version"><option value="v1" ${v1?'selected':''}>v1</option><option value="header2" ${v2?'selected':''}>v2</option></select><span class="vsrc">${esc(vcap(v2?'header2':'v1'))}</span></div>`};
+const SW=['#1f284a','#0f5c4d','#8c1c2f','#c2410c','#1d5fd1','#5b2a86','#111827','#0e7490','#3f6212','#b4235a','#f2c230','#7a4a21'];
+const colBox=(k,l,v)=>`<label class="f">${l}<span class="col"><input type="color" id="c-${k}" data-c="${k}" value="${v}"><input class="in" id="h-${k}" data-h="${k}" value="${v}" maxlength="7" aria-label="${l} code" spellcheck="false"></span></label>`;
+const pane=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==tab));
+ const p=$('#pane'),{s,e,k,sa}=find(sel),P0=pg();let h='';
+ if(tab=='pg')h=`<h2>Pages</h2><p>Click a page to open it. The header and footer are the same on every page.</p>${S.pages.map(x=>`<div class="li ${x.id==S.cur?'on':''}" data-pg="${esc(x.id)}"><button class="nm" data-pa="open">${esc(x.name)}</button>${B('pup','Move up','up')}${B('pdn','Move down','down')}</div>`).join('')}<h3>This page</h3><label class="f">Page name<input id="pname" data-p="name" value="${esc(P0.name)}"></label><label class="f">Page address<input id="purl" data-p="url" value="${esc(P0.url)}"></label><div class="row">${B('pdup','Duplicate page')}${S.pages.length>1?B('pdel','Delete page','','bad'):''}</div><p style="margin-top:10px">For one page per service or per city, duplicate the template page and rename it.</p><h3>Add a page</h3><div class="row">${Object.entries(PGT).map(([x,v])=>`<button class="b" data-addp="${x}">+ ${v.name}</button>`).join('')}<button class="b" data-addp="blank">+ Blank page</button></div>`;
+ const grp=(t,a)=>`<h3>${t}</h3>${a.map(x=>secRow(x)).join('')||'<p>No sections yet.</p>'}`;
+ if(tab=='sec')h=`<h2>Sections: ${esc(P0.name)}</h2><p>Pick a version for each section. The arrows move it. The eye hides it.</p><h3>Header, on every page</h3>${headRow()}${grp('This page',P0.secs)}${grp('Footer, on every page',S.foot)}<h3>Add a section to this page</h3><select class="in" data-addsec="1" aria-label="Add a section to this page"><option value="">+ Add a section</option>${Object.entries(TN).map(([t,n])=>`<option value="${t}">${esc(n)}</option>`).join('')}</select>`;
+ if(tab=='col'){const c=S.color;h=`<h2>Style</h2><h3>Brand colours</h3><p>A change here updates the whole wireframe. Button text turns white or black by itself.</p>${colBox('p','Primary colour',c.p)}<div class="sw">${SW.map(x=>`<button data-sw="${x}" aria-label="${x}" title="${x}"><i style="background:${x}"></i></button>`).join('')}</div><label class="chk" style="margin-top:12px"><input type="checkbox" id="two" ${c.two?'checked':''}> Use a secondary colour</label>${c.two?colBox('s','Secondary colour',c.s)+'<p>Used for icons, stars and badges.</p>':''}<label class="f">Corner radius<input type="range" id="rad" min="0" max="28" value="${c.r}" style="padding:0;accent-color:var(--sel)"></label><h3>Font</h3><p>Pick a font. The wireframe changes straight away.</p><div class="fonts">${FONTS.map(f=>`<button class="b" data-font="${esc(f)}" aria-pressed="${f==(c.font||'Inter')}" style="font-family:'${esc(f)}',sans-serif">${esc(f)}</button>`).join('')}</div>`}
+ if(tab=='info')h=`<h2>Company information</h2><p>Text in brackets, such as [Company Name], is replaced with this information. If a field is empty, the bracket stays.</p>${Object.entries(S.info).map(([k,v],i)=>`<label class="f">${esc(k)}<input id="i-${i}" data-info="${esc(k)}" value="${esc(v)}"></label>`).join('')}<p class="credit">Made by <a href="https://shaamim.com" target="_blank" rel="noopener">shaamim.com</a></p>`;
+ if(tab=='el'&&e){const its=e.k in IL;h=`<h2>${KN[e.k]}</h2><div class="row" style="margin-bottom:14px">${B('eup','Move earlier','up')}${B('edn','Move later','down')}${B('edup','Duplicate')}${B('ehide',e.hide?'Show':'Hide')}${B('edel','Delete','','bad')}</div>
+${NOTXT[e.k]?'':`<label class="f">${TL[e.k]||'Text'}<textarea id="et" data-e="t">${esc(e.t)}</textarea></label>`}${'sub' in KD[e.k]?`<label class="f">${SL[e.k]||'Description'}<textarea id="eb" data-e="sub">${esc(e.sub)}</textarea></label>`:''}${its?`<label class="f">${IL[e.k]} (one per line)<textarea id="ei" data-e="items" rows="5">${esc((e.items||[]).join('\n'))}</textarea></label>`:''}${'submit' in KD[e.k]?`<label class="f">${ML[e.k]||'Button text'}<input id="es" data-e="submit" value="${esc(e.submit)}"></label>`:''}
+<label class="f">Element type<select id="ek" data-e="k">${opt(KN,e.k)}</select></label>${['note','btn','outline','badge','feature'].includes(e.k)?`<label class="f">Icon<select id="eic" data-e="i">${opt(ICO,e.i||'')}</select></label>`:''}<label class="f">Size<select id="ez" data-e="size">${opt({80:'Small',100:'Normal',120:'Large',145:'Extra large'},e.size||100)}</select></label>${colBox('e','Colour of this element',e.c||S.color.p)}${e.c?B('ecl','Back to brand colour'):''}<h3>Section of this element</h3><button class="b" data-go="${s.id}">Edit ${esc(s.name)}</button>`}
+ else if(tab=='el'&&s)h=`<h2>${esc(s.name)}</h2><div class="row" style="margin-bottom:14px">${B('sup','Move up','up')}${B('sdn','Move down','down')}${B('sdup','Duplicate')}${B('shide',s.hide?'Show':'Hide')}${B('sdel','Delete','','bad')}</div>
+${sa&&sa!=P0.secs?'<p>Shared section: a change here shows on every page.</p>':''}<label class="f">Section name<input id="sn" data-s="name" value="${esc(s.name)}"></label>${s.layout?`<label class="f">Layout<select id="sl" data-s="layout">${opt(s.type=='hero2'?{split:'Text on the left',center:'Text centred'}:(w=>({split:`Text left, ${w} right`,reverse:`${w[0].toUpperCase()+w.slice(1)} left, text right`,center:'Everything centred'}))({about:'image',textblock:'image',areas:'map',faq:'questions'}[s.type]||'form'),s.layout)}</select></label>`:''}${s.type=='hero2'?'<p>The background is a full-width photo with a dark overlay in the primary colour.</p>':s.type=='header2'?'<p>The top bar uses the primary colour. The logo, menu and buttons sit on one white row.</p>':`<label class="f">Background<select id="sb" data-s="bg">${opt({white:'White',tint:'Light shade of primary',primary:'Primary colour',secondary:'Secondary colour'},s.bg)}</select></label>`}
+${Object.entries(s.z).map(([k,a])=>{const zn=s.type=='header2'&&k=='lg'?'Logo':ZN[k];return `<h3>${zn}</h3>${a.map(x=>li(x.id,x.t||KN[x.k],0,x.hide)).join('')}<select class="in" data-new="${k}" id="n-${k}" aria-label="${zn}: add element"><option value="">+ Add element</option>${opt(KN)}</select>`}).join('')}`;
+ else if(tab=='el')h='<h2>Select something</h2><p>Click any text, button or empty area in the wireframe. Double-click text to type right there.</p>';
+ const y=p.dataset.t==tab+sel?p.scrollTop:0;p.innerHTML=h;p.scrollTop=y;p.dataset.t=tab+sel};
+const all=()=>{canvas();pane();btns();$('#vfill').setAttribute('aria-pressed',fill)};
+
+/* panel events */
+const pn=$('#pane');
+pn.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,r=b.closest('.li')?.dataset.id;
+ if(d.go)return pick(d.go);if(d.sw)return doIt(()=>S.color.p=d.sw);if(d.font&&FONTS.includes(d.font))return doIt(()=>S.color.font=d.font);
+ const pid=b.closest('[data-pg]')?.dataset.pg;
+ if(d.pa=='open')return goPage(pid);
+ if(d.addp){const n=d.addp=='blank'?{id:uid(),name:'New page',url:'/new-page/',secs:[sec('pagehead')]}:mkPage(d.addp);doIt(()=>{S.pages.push(n);S.cur=n.id;sel=null});$('#stage').scrollTop=0;return}
+ if(d.a=='pup'||d.a=='pdn'){const i=S.pages.findIndex(x=>x.id==pid),j=i+(d.a=='pup'?-1:1);if(S.pages[j])doIt(()=>mv(S.pages,i,j-i));return}
+ if(d.a=='pdup'){const n=structuredClone(pg());n.id=uid();n.name+=' copy';n.secs.forEach(x=>{x.id=uid();for(const q in x.z)x.z[q].forEach(y=>y.id=uid())});doIt(()=>{S.pages.splice(S.pages.indexOf(pg())+1,0,n);S.cur=n.id;sel=null});return}
+ if(d.a=='pdel'){if(S.pages.length<2)return;doIt(()=>{const i=S.pages.indexOf(pg());S.pages.splice(i,1);S.cur=S.pages[Math.max(0,i-1)].id;sel=null});say('Page deleted. Undo brings it back.');return}
+ if(d.add){const n=sec(d.add),bd=pg().secs;doIt(()=>{const i=bd.findIndex(x=>x.id==find(sel).s?.id);bd.splice(i<0?bd.length:i+1,0,n);sel=n.id});$(`[data-sec="${n.id}"]`)?.scrollIntoView({block:'center'});return}
+ const f=find(r||sel),a=f.a||f.sa||[],i=f.a?f.i:a.indexOf(f.s),o=f.e||f.s;
+ if(d.a=='pick')return pick(r);if(!o)return;
+ const step={up:-1,eup:-1,sup:-1,dn:1,edn:1,sdn:1}[d.a];
+ if(step){if(a[i+step])doIt(()=>mv(a,i,step));return}
+ if(/eye|hide$/.test(d.a)){if(b.closest('[data-head]'))return doIt(()=>{const hide=!S.head.every(s=>s.hide);S.head.forEach(s=>s.hide=hide)});doIt(()=>o.hide=!o.hide)}
+ if(/dup$/.test(d.a))doIt(()=>{const n=structuredClone(o);n.id=uid();if(n.z)for(const k in n.z)n.z[k].forEach(x=>x.id=uid());a.splice(i+1,0,n);sel=n.id});
+ if(/del$/.test(d.a))doIt(()=>{a.splice(i,1);sel=f.e?f.s.id:null;if(!f.e)tab='sec'});
+ if(d.a=='ecl')doIt(()=>delete o.c)});
+const setC=(k,v)=>{const f=find(sel);doIt(()=>k=='e'?f.e.c=v:S.color[k]=v,'c'+k+sel)};
+pn.addEventListener('input',ev=>{const t=ev.target,d=t.dataset,f=find(sel);
+ if(d.c){$('#h-'+d.c).value=t.value;setC(d.c,t.value)}
+ else if(d.h){const v=t.value.startsWith('#')?t.value:'#'+t.value;if(hex(v)){$('#c-'+d.h).value=v;setC(d.h,v)}}
+ else if(t.id=='rad')doIt(()=>S.color.r=+t.value,'rad');
+ else if(d.info)doIt(()=>S.info[d.info]=t.value,'i'+d.info);
+ else if(d.p)doIt(()=>pg()[d.p]=t.value,'p'+d.p);
+ else if(d.s=='name')doIt(()=>f.s.name=t.value,'sn');
+ else if(['t','items','submit','sub'].includes(d.e))doIt(()=>f.e[d.e]=d.e=='items'?t.value.split('\n').map(x=>x.trim()).filter(Boolean):t.value,'e'+d.e+sel)});
+pn.addEventListener('change',ev=>{const t=ev.target,d=t.dataset,f=find(sel);
+ if(d.addsec&&t.value){const n=sec(t.value),bd=pg().secs;doIt(()=>{const i=bd.findIndex(x=>x.id==find(sel).s?.id);bd.splice(i<0?bd.length:i+1,0,n);sel=n.id});$(`[data-sec="${n.id}"]`)?.scrollIntoView({block:'center'});return}
+ if(d.ver=='head'){if((t.value=='header2')==(S.head.length==1&&S.head[0].type=='header2'))return;doIt(()=>{S.head=t.value=='header2'?[sec('header2')]:['topbar','brand','nav'].map(sec);sel=S.head[0].id});return}
+ if(d.ver){const cur=find(d.ver);if(!cur.s||!vers(cur.s.type).includes(t.value)||t.value==cur.s.type)return;doIt(()=>{const n=applyVer(cur.s,t.value),i=cur.sa.indexOf(cur.s);cur.sa[i]=n;sel=n.id});return}
+ if(t.id=='two')doIt(()=>S.color.two=t.checked);
+ else if(d.s&&d.s!='name')doIt(()=>f.s[d.s]=t.value);
+ else if(d.e=='k')doIt(()=>{const o=f.e,n=structuredClone(KD[t.value]);o.k=t.value;for(const q of['items','submit','sub'])if(n[q]!=null&&!o[q]?.length)o[q]=n[q]});
+ else if(d.e=='i')doIt(()=>f.e.i=t.value);
+ else if(d.e=='size')doIt(()=>f.e.size=+t.value);
+ else if(d.new&&t.value)doIt(()=>f.s.z[d.new].push(E(t.value)))});
+let drag=null;
+pn.addEventListener('dragstart',e=>{const l=e.target.closest?.('.li[draggable]');if(l){drag=l.dataset.id;e.dataTransfer.setData('text','x')}});
+pn.addEventListener('dragover',e=>{const l=e.target.closest('.li[draggable]');if(!drag||!l)return;e.preventDefault();pn.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));l.classList.add('over')});
+pn.addEventListener('drop',e=>{const l=e.target.closest('.li[draggable]');if(!drag||!l)return;e.preventDefault();const a=find(drag).sa,b2=find(l.dataset.id).sa,x=a?a.findIndex(s=>s.id==drag):-1,y=b2?b2.findIndex(s=>s.id==l.dataset.id):-1;drag=null;if(a&&a==b2&&x!=y)doIt(()=>{const[m]=a.splice(x,1);a.splice(y,0,m)});else{pane();if(a&&a!=b2)say('Sections move only within their group')}});
+addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.over,.drop').forEach(x=>x.classList.remove('over','drop'))});
+
+/* canvas events */
+const wf=$('#wf');
+wf.addEventListener('click',ev=>{if(ev.target.closest('[contenteditable]'))return;ev.preventDefault(); const n=ev.target.closest('[data-el]')||ev.target.closest('[data-sec]');const id=n?.dataset.el||n?.dataset.sec;if(id&&(id!=sel||tab!='el'))pick(id)});
+wf.addEventListener('dblclick',ev=>{const n=ev.target.closest('[data-el]'),x=n?.querySelector('.tx'),e=n&&find(n.dataset.el).e;if(!x||!e||x.isContentEditable)return;
+ n.draggable=false;x.textContent=e.t;x.contentEditable='true';x.focus();getSelection().selectAllChildren(x);
+ let done=0;const end=ok=>{if(done++)return;const v=x.textContent.trim();if(ok&&v!=e.t)doIt(()=>e.t=v);else canvas()};
+ x.addEventListener('blur',()=>end(1));x.addEventListener('paste',q=>{q.preventDefault();document.execCommand('insertText',false,q.clipboardData.getData('text/plain').replace(/\s+/g,' '))});
+ x.addEventListener('keydown',q=>{q.stopPropagation();if(q.key=='Enter'){q.preventDefault();x.blur()}if(q.key=='Escape')end(0)})});
+wf.addEventListener('dragstart',e=>{const n=e.target.closest?.('[data-el]');if(n){drag=n.dataset.el;e.dataTransfer.setData('text','x')}});
+wf.addEventListener('dragover',e=>{if(!drag||!e.target.closest('[data-el],[data-zone]'))return;e.preventDefault();wf.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));e.target.closest('[data-el]')?.classList.add('drop')});
+wf.addEventListener('drop',e=>{if(!drag)return;e.preventDefault();const f=find(drag),n=e.target.closest('[data-el]')?.dataset.el,zn=e.target.closest('[data-zone]'),id=drag;drag=null;if(!f.e||n==id||!zn)return canvas();
+ const s=find(zn.closest('[data-sec]').dataset.sec).s;doIt(()=>{const[m]=f.a.splice(f.i,1),a=s.z[zn.dataset.zone],j=n?a.findIndex(x=>x.id==n):-1;a.splice(j<0?a.length:j,0,m);sel=id})});
+
+/* toolbar */
+$('#undo').innerHTML=ic('undo');$('#redo').innerHTML=ic('redo');
+$('#pgsel').onchange=e=>goPage(e.target.value);
+$('#undo').onclick=()=>hist(past,fut);$('#redo').onclick=()=>hist(fut,past);
+$('#vfill').onclick=()=>{fill=!fill;if(fill&&!Object.values(S.info).some(Boolean)){tab='info';say('Fill in the Info tab first')}all()};
+document.querySelector('.tabs').onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;pane()}};
+addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;if(typing)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();e.shiftKey?hist(fut,past):hist(past,fut)}
+ else if(e.key=='Delete'){const f=find(sel);if(f.e)doIt(()=>{f.a.splice(f.i,1);sel=f.s.id})}
+ else if(e.key=='Escape'){menu(false);sel=null;canvas();pane()}});
+const menu=o=>{$('#menu').hidden=!o;$('#exp').setAttribute('aria-expanded',o)};
+$('#exp').onclick=e=>{e.stopPropagation();menu($('#menu').hidden)};
+addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
+
+/* export */
+const page=()=>`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(T('[Company Name]')+' '+pg().name)} wireframe</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${(S.color.font||'Inter').replace(/ /g,'+')}:wght@400;500;600;700&display=swap"><style>body{margin:0}${$('#wfcss').textContent}</style></head><body><div class="wfbox"><div class="${cls()}" style="${vars()}">${draw(false)}</div></div></body></html>`;
+const EN={btn:'Filled button',outline:'Outline button',note:'Note',rating:'Star rating',img:'Image placeholder'};
+const ZE={l:'Left',r:'Right',n:'Menu links',c:'Heading and intro',a:'Buttons',tr:'Rating row',s:'Side area',fi:'Featured image, full width',rt:'Article content, one column',lg:'Logos, 6 in a row',li:'Checklist',st:'Numbers, 3 in a row',ar:'City links, 2 columns',q:'Questions',info:'Contact details',m:'Map',fb:'Brand column',fc:'Link columns, 4 in a row',bt:'Bottom bar'};
+const line=e=>{const p=[];if(!NOTXT[e.k])p.push(`"${e.t}"`);if(e.sub)p.push(`${(SL[e.k]||'description').toLowerCase()}: "${e.sub}"`);if('submit' in KD[e.k])p.push(`${(ML[e.k]||'button').toLowerCase()}: "${e.submit}"`);if(e.k in IL&&e.items?.length)p.push(`${IL[e.k].toLowerCase()}: ${e.items.join(', ')}`);if(e.i)p.push(`icon: ${e.i}`);if(e.c)p.push(`colour: ${e.c}`);if(e.size&&e.size!=100)p.push(`size: ${e.size}%`);return`- ${EN[e.k]||KN[e.k]}: ${p.join('; ')}`};
+const bgHex=b=>b=='primary'?S.color.p:b=='secondary'?(S.color.two?S.color.s:S.color.p):b=='tint'?mix(S.color.p,255,.93):'#ffffff';
+const look=s=>{const L=s.layout;if(s.type=='header2')return'One header. Primary top bar, then a white row with the logo, menu and buttons.';if(s.type=='topbar')return'Thin top bar. Notes on the left, service-area note on the right.';if(s.type=='brand')return'White row. Logo on the left. Licence, rating and buttons on the right.';if(s.type=='nav')return'Menu row. Links in one line. A link with items opens a dropdown.';if(s.type=='hero2')return`Full-width photo, dark overlay in the primary colour, white text, about 640px tall. ${L=='center'?'Text centred.':'Text on the left.'} No form in this hero.`;if(s.type=='hero')return L=='center'?'Hero with everything centred, including the quote form.':L=='reverse'?'Quote form on the left. Badge, H1, paragraph, buttons and rating on the right.':'Badge, H1, paragraph, buttons and rating on the left. Quote form on the right.';if(s.type=='about')return L=='reverse'?'Photo on the left. Badge, heading, text, checklist, numbers and buttons on the right.':'Text, checklist, numbers and buttons on the left. Photo on the right.';if(s.type=='areas')return'City links in two columns. Map on the right.';if(s.type=='faq')return'Heading, intro and call button on the left. Questions and answers on the right.';if(s.type=='contact')return'Address, phone, email, hours and map on the left. Form on the right.';if(s.type=='textblock')return L=='center'?'Centred text and checklist. No image.':L=='reverse'?'Image on the left. Heading, text and checklist on the right.':'Heading, text and checklist on the left. Image on the right.';if(s.type=='why'||s.type=='process')return'Cards, 4 in a row.';if(s.type=='team')return'Team cards, 4 in a row. Each card has a photo, name and role.';if(s.type=='services'||s.type=='reviews'||s.type=='projects'||s.type=='blog')return'Cards in a row, 3 across on a wide screen.';if(s.type=='logos')return'One intro line, then 6 logos in a row.';if(s.type=='cta')return'Primary colour band. Heading, one short line, and two buttons.';if(s.type=='footer')return'Primary background. Brand column, four link columns, then a bottom bar.';if(s.type=='pagehead')return'Breadcrumb, one H1 and a short intro.';if(s.type=='posthero')return'Breadcrumb, H1, short summary, author line, then a full-width featured image.';if(s.type=='article')return'One text column, about 760px wide.';return''};
+const secMd=(s,i)=>`\n### ${i+1}. ${TN[s.type]}${s.name!=TN[s.type]?` (${s.name})`:''}\nBackground: ${s.type=='hero2'?'full-width photo with a dark primary overlay':s.bg} (${s.type=='hero2'?bgHex('primary'):bgHex(s.bg)}).${look(s)?' '+look(s):''}\n${Object.entries(s.z).map(([k,a])=>{a=a.filter(e=>!e.hide);return a.length?`\n${k=='g'?`Cards, ${s.type=='why'||s.type=='process'||s.type=='team'?4:3} in a row`:s.type=='header2'&&k=='lg'?'Logo':ZE[k]}:\n${a.map(line).join('\n')}\n`:''}).join('')}`;
+const pageMd=p=>{const vis=p.secs.filter(s=>!s.hide),hid=p.secs.filter(s=>s.hide);return`\n## Page: ${p.name}\nAddress: ${p.url}\nBuild this page. Do not skip it.\nSection order, top to bottom: ${vis.map(s=>s.name||TN[s.type]).join(' → ')||'(none)'}\n${hid.length?`Hidden on this page, do not add: ${hid.map(s=>s.name||TN[s.type]).join(', ')}\n`:''}${vis.map(secMd).join('')}`};
+const spec=()=>{const c=S.color,q=c.two?c.s:c.p;return`# Website wireframe prompt
+
+Created with LocalSite Blueprint, made by shaamim.com (https://shaamim.com).
+
+Build the whole website from this prompt. It covers every page listed below. Do not stop after the home page. Do not skip a page, a section, a heading, a button, a form field or a link.
+
+Screenshots are separate. If a screenshot of a page is attached, match that screenshot for layout, spacing and what sits on the left and right. Use this prompt for the exact words, colours, order and links.
+
+## Pages to build
+${S.pages.map((p,i)=>`${i+1}. ${p.name} — ${p.url}`).join('\n')}
+
+The service page and the service area page are templates. Make one page per service and one page per city.
+
+## Rules
+- Text in [brackets] is a variable. Replace it with the company's real information.
+- If a value is missing, ask for it. Never invent reviews, ratings, licence numbers or years.
+- Use one H1 per page, then H2 and H3 in order.
+- Define colours as CSS variables, so that one change updates the whole site.
+- Keep text contrast at 4.5:1 or higher.
+- Every page uses the shared header and footer below.
+- Every page except Home starts with a breadcrumb and gets BreadcrumbList schema.
+- The service page and service area page are templates: make one page per service and one per city. [Service Name] and [City Name] change on each of those pages.
+- Write unique text for each city page; do not only swap the city name.
+- Hero paragraph: 3 sentences, about 45 to 60 words. Sentence 1 names the main service and the city. Sentence 2 gives an overview of what the company provides, naming 2 or 3 of its real services. Sentence 3 is the call to action. Use the main service and the city once each, in natural wording.
+- Blog post page: the post title is the only H1; headings in the article are H2 and H3 in order. Add Article schema with author and date. The FAQ inside the article gets FAQPage schema. Related articles link to three posts on the same topic.
+- Use one hero per page: either the hero with a form or the hero with a background image.
+- Desktop layout only for now, designed at 1280px wide.
+- If the company has no partner or certification logos, leave out the logo strip. About us then comes right after the hero.
+- Every service card links to its own service page. Its link text names the service, never just "Learn more".
+- Reviews are real: copied word for word from Google or Yelp, with the reviewer's name and source. With no reviews, leave the section out.
+- Projects use the company's real photos only.
+- FAQ answers stay visible on the page, and the section gets FAQPage schema.
+- Each city link goes to that city's own service area page.
+- Show the blog section only when the site has posts.
+- The name, address and phone number in the footer and contact section match the top of the page exactly.
+
+## Colours
+- Primary: ${c.p} (text on it: ${on(c.p)})
+- Secondary: ${c.two?c.s:'none, use primary'}
+- Light section background: ${mix(c.p,255,.93)}
+- Corner radius: ${c.r}px
+- Font: ${c.font||'Inter'}
+
+## Company information
+${Object.entries(S.info).map(([k,v])=>`- [${k}]: ${v||'(not given)'}`).join('\n')}
+
+## Header (same on every page)
+${S.head.filter(s=>!s.hide).map(secMd).join('')||'No header.'}
+## Footer (same on every page)
+${S.foot.filter(s=>!s.hide).map(secMd).join('')||'No footer.'}
+${S.pages.map(pageMd).join('')}`};
+if(self.claude?.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+const save=async(name,data,type)=>{try{const b=data instanceof Blob?data:new Blob([data],{type});
+ if(self.claude?.use){if(!dl)return say('Downloads are not available here. Open the HTML file on your computer and try again.');await dl.save({filename:name,data:b})}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ }catch{say('The file was not saved')}};
+const shotHeight=html=>new Promise(res=>{const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-4000px;top:0;width:1280px;height:900px;border:0';f.onload=()=>{const d=f.contentDocument,h=Math.ceil(Math.max(d.documentElement.scrollHeight,d.body.scrollHeight,d.documentElement.offsetHeight))+24;f.remove();res(h)};f.srcdoc=html;document.body.appendChild(f)});
+$('#menu').onclick=async e=>{const x=e.target.closest('button')?.dataset.x;if(!x)return;menu(false);
+ const n=(S.info['Company Name']||'home').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'home';
+ if(x=='json')save(n+'-wireframe.json',JSON.stringify(S,null,1),'application/json');
+ if(x=='html')save(n+'-'+(pg().name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'page')+'-wireframe.html',page(),'text/html');
+ if(x=='md')save(n+'-prompt.md',spec(),'text/markdown');
+ if(x=='copy')navigator.clipboard.writeText(spec()).then(()=>say('Prompt copied. Paste it into AI'),()=>say('Could not copy'));
+ if(x=='shot'){say('Making the screenshot');try{const html=page(),height=await shotHeight(html),r=await fetch('/screenshot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({html,height})});if(!r.ok)throw 0;const blob=await r.blob();await save((pg().name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'page')+'-screenshot.png',blob,'image/png');say('Screenshot saved')}catch{say('Screenshot needs python3 server.py')}}
+ if(x=='open')$('#file').click();
+ if(x=='reset'){doIt(()=>{S=fresh();sel=null;tab='sec'});all()}};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=valid(JSON.parse(await f.text()));if(!d)throw 0;doIt(()=>{S=d;sel=null;tab='sec'});say('Project opened')}catch{say('This is not a project file from this tool')}};
+
+/* start */
+const go=async d=>{let x=d?.S;
+ if(!x)try{const r=await fetch('project.json',{cache:'no-store'});if(r.ok)x=await r.json()}catch{}
+ if(!x)try{x=JSON.parse(localStorage.getItem('wf-builder-1'))}catch{}
+ try{S=valid(x)||S}catch{}all();if(x)keep();self.claude?.hot?.snapshot?.(()=>({S}))};
+all();const ro=new ResizeObserver(size);ro.observe($('#stage'));
+self.claude?.hot?.ready?self.claude.hot.ready(go):go(self.claude?.hot?.data);
+}</script></body></html>
